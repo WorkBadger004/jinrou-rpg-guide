@@ -148,7 +148,39 @@
     });
   }
 
+  // パッチノート
+  const patchNotes = Array.isArray(window.JINROU_PATCH_NOTES) ? window.JINROU_PATCH_NOTES : [];
+  const patchListEl = document.getElementById("patchList");
+  function renderPatchNotes() {
+    if (!patchListEl) return;
+    patchListEl.innerHTML = patchNotes
+      .map(
+        (p, idx) => `
+      <article class="patch-card${idx === 0 ? " is-latest" : ""}">
+        <div class="patch-head">
+          <span class="patch-ver">${escapeHtml(p.version)}</span>
+          <span class="patch-date">${escapeHtml(p.date)}</span>
+          <span class="patch-status ${escapeHtml(p.status)}">${escapeHtml(p.statusLabel)}</span>
+        </div>
+        <h3 class="patch-title">${escapeHtml(p.title)}</h3>
+        <ul class="patch-items">
+          ${(p.changes || [])
+            .map(
+              (c) => `
+            <li>
+              <span class="patch-tag ${escapeHtml(c.kind)}">${escapeHtml(c.label)}</span>
+              <span>${escapeHtml(c.text)}</span>
+            </li>`
+            )
+            .join("")}
+        </ul>
+      </article>`
+      )
+      .join("");
+  }
+
   // 初期表示
   renderRoles();
   renderItems();
+  renderPatchNotes();
 })();
