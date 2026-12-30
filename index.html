@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人狼RPG（統合版）公式ガイド ＆ 副管理者マニュアル</title>
+  <meta name="description" content="マインクラフト統合版 自作ミニゲーム「人狼RPG」のルール・全25役職・全アイテム・操作方法・副管理者マニュアルを網羅したガイドサイト。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">狼</span>
+        <span class="brand-text">
+          <strong>人狼RPG 公式ガイド</strong>
+          <small>統合版 / 副管理者マニュアル統合版</small>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="メニューを開く">メニュー</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#rules">基本ルール</a>
+        <a href="#roles">全25役職</a>
+        <a href="#items">全アイテム</a>
+        <a href="#controls">操作・コマンド</a>
+        <a href="#subadmin" class="nav-subadmin">副管理者マニュアル</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">MINECRAFT BEDROCK EDITION — JINROU-RPG</p>
+        <h1>人狼RPG<br>完全ガイド ＆ 副管理者マニュアル</h1>
+        <p class="hero-lead">
+          基本ルールから<strong>全25役職</strong>・<strong>全アイテムの細かい仕様</strong>・観戦＆墓場チャット・
+          管理者不在時の<strong>副管理者向け運営手順</strong>まで、このページ1つで確認できます。
+        </p>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num">25</span>
+            <span class="stat-label">実装役職（3陣営）</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">22</span>
+            <span class="stat-label">ショップ・専用アイテム</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">40</span>
+            <span class="stat-label">体力（ハート20個）</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">1</span>
+            <span class="stat-label">試合最大 第三陣営枠</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#roles" class="btn btn-primary">役職図鑑を見る</a>
+          <a href="#items" class="btn btn-secondary">アイテム・価格表</a>
+          <a href="#subadmin" class="btn btn-accent">副管理者マニュアルへ</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>基本ルール・ゲームシステム</h2>
+          <p>通常の村人・人狼ゲームと異なる「人狼RPG」特有のルールをまとめました。</p>
+        </div>
+
+        <div class="rule-grid">
+          <article class="panel">
+            <h3>1. 基本スペック・初期装備</h3>
+            <ul class="clean-list">
+              <li><strong>体力：</strong>HP40（ハート20個）、ワンデス制（死亡すると即座に観戦モードへ移行）</li>
+              <li><strong>初期所持品：</strong>ステーキ×5、役職確認の紙（スロット8固定・移動/廃棄不可）</li>
+              <li><strong>ネームタグ：</strong>全員非表示（味方の人狼・双子のみ視線を向けると画面下にヒント表示）</li>
+              <li><strong>死亡時演出：</strong>死亡画面を挟まず即時リスポーン＆観戦移行。アイテムドロップなし</li>
+              <li><strong>勝率・ランキング：</strong>ロビーで <code>/jr:stats</code> または戦績アイテムから確認可能（廃村時は集計外）</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>2. 昼夜サイクル（デフォルト設定）</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-badge day">1日目 昼</span>
+                <div>
+                  <strong>30秒</strong>（設定変更可）<br>
+                  <small>初動の挨拶・ショップ位置確認・陣形の確認。デフォルトで人狼の斧は昼の使用上限あり。</small>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-badge night">夜</span>
+                <div>
+                  <strong>120秒</strong>（設定変更可）<br>
+                  <small>通話ミュート・通常チャット不可。スケルトン討伐でエメラルドを稼ぎ、占い・護衛・襲撃を行う。</small>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-badge day">2日目以降 昼</span>
+                <div>
+                  <strong>120秒</strong>（設定変更可）<br>
+                  <small>通話ミュート解除で議論。パン屋生存時は毎朝自動で全員にパン×1が配布される。</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel panel-wide">
+            <h3>3. 勝利条件（重要：通常の人狼との違い）</h3>
+            <div class="victory-grid">
+              <div class="victory-box v-villager">
+                <h4>村人陣営 勝利</h4>
+                <p><strong>第三陣営が生存しておらず</strong>、かつ<strong>本物の人狼系</strong>（人狼・呪詛師・マジシャン・パチンカス・白人女性・バウンティハンター）が全滅する。<br><small>※ 共犯者系・自認人狼は全滅対象に含まれません。</small></p>
+              </div>
+              <div class="victory-box v-wolf">
+                <h4>人狼陣営 勝利</h4>
+                <p><strong>村人陣営が完全に全滅</strong>し、かつ<strong>吸血鬼が生存していない</strong>。<br><small>※ 人狼の数が村人以上になっても、村人が1人でも生きていれば続行します！</small></p>
+              </div>
+              <div class="victory-box v-third">
+                <h4>第三陣営 勝利（1試合最大1種）</h4>
+                <p>
+                  <strong>吸血鬼：</strong>村人全滅または人狼全滅の時点で生存していれば単独勝利。<br>
+                  <strong>金田：</strong>生存者全員が「金田」になれば勝利。<br>
+                  <strong>バイセクシャル：</strong>20エメラルドで選んだ陣営（村人 / 人狼）の勝利条件に従う（未選択終了は敗北）。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>4. スケルトン討伐とエメラルド</h3>
+            <ul class="clean-list">
+              <li><strong>出現数：</strong>夜開始時に「試合開始人数 × 20体」（設定可）が予約され、同時最大32体まで出現</li>
+              <li><strong>段階補充：</strong>倒すと近くの湧きスポットから順次補充（低スペック端末への負荷を軽減）</li>
+              <li><strong>倒し方：</strong>素手 2発（設定可）／ 弓・スケ狩り剣・人狼の斧・怨念の槍は 1撃</li>
+              <li><strong>報酬：</strong>討伐時に <strong>70%</strong>（設定可）の確率でエメラルド×1が直接インベントリへ入る</li>
+              <li><strong>戦利品：</strong>弓・矢・骨・経験値などは一切ドロップしない（防具なし・素手追尾）</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>5. 観戦・墓場チャット・Discord連携</h3>
+            <ul class="clean-list">
+              <li><strong>観戦モード：</strong>スペクテイター相当で飛行＆ブロック透過可能</li>
+              <li><strong>観戦メニュー：</strong>「スニーク＋ジャンプを1秒長押し」または <code>/jr:spec</code></li>
+              <li><strong>観戦実況ログ：</strong>占い・攻撃・死亡・呪い・天啓・護衛の真実が観戦者チャットに自動表示</li>
+              <li><strong>ゲーム内墓場チャット：</strong><code>/jr:grave</code> または観戦メニューから送信。<strong>生存者には絶対に見えない</strong></li>
+              <li><strong>Discord VC連携（3方式）：</strong>
+                <ul>
+                  <li><strong>移動なし（ミュートのみ・推奨）：</strong>全員メインVCのままサーバーミュート制御。移動音 0 回で死亡人数が判別されない</li>
+                  <li><strong>墓場VC移動＋ダミー音：</strong>夜に墓場VCへ移動しつつ、マイクラ内でランダム回数（2〜6回）のダミー入退室音を鳴らして攪乱</li>
+                  <li><strong>墓場VC移動のみ：</strong>従来のYONE-BOT挙動</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <article class="panel panel-wide">
+            <h3>6. ワールド保護・便利仕様</h3>
+            <div class="chip-grid">
+              <div class="chip"><strong>武器外PvP無効</strong><span>素手・食料・弓の直接殴りダメージは無効（設定可）</span></div>
+              <div class="chip"><strong>弓の自爆防止</strong><span>自分の放った矢（落下含む）では死亡・加護消費しない</span></div>
+              <div class="chip"><strong>畑踏み荒らし防止</strong><span>耕地や作物が踏まれても即座に元通り復元＆種消去</span></div>
+              <div class="chip"><strong>装飾ブロック保護</strong><span>絵画・額縁・ケーキ・ディスペンサー等の操作/破壊禁止</span></div>
+              <div class="chip"><strong>ドア・エレベーター許可</strong><span>ドア・ボタン・レバー・フェンスゲート操作可／木製トラップドアは5秒後に自動復元</span></div>
+              <div class="chip"><strong>ショップ発光＆方向案内</strong><span>近くのショップ位置を案内＆複数人が同時利用しても競合なし</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>全25役職 完全図鑑</h2>
+          <p>陣営フィルターやキーワード検索で、開始時の見た目・占い判定・細かい例外まで確認できます。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" id="roleFilters">
+            <button type="button" class="filter-btn active" data-faction="all">すべて (<span id="countAllRoles">25</span>)</button>
+            <button type="button" class="filter-btn f-villager" data-faction="villager">村人陣営 (12)</button>
+            <button type="button" class="filter-btn f-wolf" data-faction="wolf">人狼陣営 (10)</button>
+            <button type="button" class="filter-btn f-third" data-faction="third">第三陣営 (3)</button>
+          </div>
+          <input type="search" id="roleSearch" class="search-input" placeholder="役職名・能力・キーワードで検索…">
+        </div>
+
+        <div id="roleList" class="card-grid"></div>
+        <p id="roleEmpty" class="empty-msg hidden">該当する役職が見つかりませんでした。</p>
+      </div>
+    </section>
+
+    <section id="items" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>全アイテム＆ショップ 完全図鑑</h2>
+          <p>ショップで購入できるアイテムと役職専用アイテムの全仕様・例外ルールです。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" id="itemFilters">
+            <button type="button" class="filter-btn active" data-category="all">すべて (<span id="countAllItems">22</span>)</button>
+            <button type="button" class="filter-btn" data-category="equipment">装備ショップ</button>
+            <button type="button" class="filter-btn" data-category="ability">補助ショップ</button>
+            <button type="button" class="filter-btn" data-category="wolf">人狼・役職専用</button>
+          </div>
+          <input type="search" id="itemSearch" class="search-input" placeholder="アイテム名・効果・見た目で検索…">
+        </div>
+
+        <div id="itemList" class="card-grid"></div>
+        <p id="itemEmpty" class="empty-msg hidden">該当するアイテムが見つかりませんでした。</p>
+
+        <div class="note-box">
+          <h4>占い・霊媒・騎士アイテムの切替設定</h4>
+          <p>
+            試合前の <code>/jr:game</code> →「アイテム / 特殊ルール設定」で、<strong>霊媒（遺灰 / 蝋燭）</strong>・<strong>騎士の加護（自己 / 他者）</strong>・<strong>プロビデンス（アイ / 眼光）</strong>のどちらをショップに出すかを選べます。
+            また、<strong>占い師の心・携帯水晶の占い</strong>は死亡済みプレイヤーも一覧に表示され、そのまま占えるため「対象一覧から生存者を判別する」ことはできません。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>操作 ＆ コマンド早見表</h2>
+          <p>プレイヤー・観戦者・建築勢がよく使う操作をまとめました。</p>
+        </div>
+
+        <div class="rule-grid">
+          <article class="panel">
+            <h3>試合中の基本操作</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>操作</th><th>効果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>ショップ村人を右クリック</td><td>装備 / 補助ショップを開く（同時アクセス競合なし）</td></tr>
+                  <tr><td>円形看板を右クリック（夜）</td><td>占い回数消費で占い ／ 金の馬の鎧で他者へ騎士の加護</td></tr>
+                  <tr><td>[役職確認] の紙（スロット8）</td><td>自分の役職・状態・双子の相方・人狼チャット・呪詛師/狼少年/金田/バイセクシャル専用メニュー</td></tr>
+                  <tr><td>スニーク＋ジャンプ 1秒長押し</td><td>観戦中に「観戦メニュー」を開く</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>全員使えるコマンド</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>コマンド</th><th>用途</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>/jr:spec</code></td><td>観戦メニューを開く（生存者TP・役職一覧・観戦スポットへ戻る）</td></tr>
+                  <tr><td><code>/jr:grave</code></td><td>観戦者限定の墓場チャットを送信（生存者には絶対に非表示）</td></tr>
+                  <tr><td><code>/jr:stats</code></td><td>ロビーで勝率・ランキングを確認（試合中は非管理者は利用不可）</td></tr>
+                  <tr><td><code>/jr:menu</code></td><td>（建築モード中）建築支援メニューを開く</td></tr>
+                  <tr><td><code>/jr:lobby</code></td><td>（建築モード中）ロビーへワープ</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="subadmin" class="section subadmin-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill-accent">SUB-ADMIN MANUAL</span>
+          <h2>副管理者向け 運営マニュアル</h2>
+          <p>管理者（<strong>TaNuKi0048</strong>）不在時、または在席時許可 ON のときに副管理者が行う操作手順書です。</p>
+        </div>
+
+        <div class="callout">
+          <h3>副管理者権限が有効になるタイミング</h3>
+          <ul class="clean-list">
+            <li><strong>デフォルト設定：</strong>「管理者不在時のみ有効（OFF）」。<code>TaNuKi0048</code> が退出するとオンラインの副管理者に自動で通知＆権限・<code>[ゲーム管理]</code> ネザースターが付与されます。</li>
+            <li><strong>管理者ログイン時：</strong>デフォルトでは自動で「待機状態」に戻り、<code>TaNuKi0048</code> が <code>/jr:admin → 副管理者設定</code> で「管理者がいる時も副管理者を許可」を <strong>ON</strong> にしている場合は常時使えます。</li>
+            <li>副管理者の追加・削除・在席時許可の切替は <strong>主管理者（TaNuKi0048）専用</strong> です。</li>
+          </ul>
+        </div>
+
+        <div class="panel panel-wide">
+          <h3>権限の比較表（副管理者 vs 主管理者）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>機能 / コマンド</th>
+                  <th>副管理者（有効時）</th>
+                  <th>主管理者（TaNuKi0048）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/jr:mode</code> 建築 / ゲームモード切替</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:game</code> 試合開始・マップ選択・投票開始</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td>アイテム・時間・スケルトン・役職確率・観戦者設定</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:day</code> / <code>/jr:night</code> 強制昼夜切替</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:end</code> 廃村（試合中止・ロビーリセット）</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:discord</code> Discord連携ON/OFF・VC方式切替・テスト音</td><td class="ok">利用可</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:admin</code> 副管理者設定（追加・削除・在席時許可）</td><td class="ng">不可（主管理者限定）</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:eme</code> テスト用エメラルド配布</td><td class="ng">不可（主管理者限定）</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:resetstats</code> 勝率・戦績リセット</td><td class="ng">不可（主管理者限定）</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:shop</code> 管理者ショップ直起動</td><td class="ng">不可（主管理者限定）</td><td class="ok">利用可</td></tr>
+                <tr><td><code>/jr:importmap</code> / <code>/jr:exportmap</code> / <code>/jr:export</code></td><td class="ng">不可（主管理者限定）</td><td class="ok">利用可</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 1</span>
+            <h3>ゲームモードへ切替</h3>
+            <p>建築モード中であれば <code>/jr:mode</code>（または建築メニュー右下の「モード切替」）で <strong>ゲームモード</strong> へ切り替えます。建築勢の持ち物は自動保存され、次回建築モードへ戻した時に復元されます。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 2</span>
+            <h3>マップを選ぶ（投票も可）</h3>
+            <p><code>/jr:game</code>（またはネザースター）→「使用マップを選択」から直接選ぶか、<strong>「投票を開始」</strong>を押して15秒の3列サムネイル投票を開きます。投票後は抽選スライドショーが流れ、決定したマップがセットされます（自動開始はしません）。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 3</span>
+            <h3>ルール・役職・観戦設定</h3>
+            <p>必要に応じて「アイテム / 特殊ルール設定」「時間 / スケルトン設定」「役職人数 / 確率を設定」「観戦者を設定」を確認します。変更内容は全員のチャットへ自動告知されます。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 4</span>
+            <h3>試合開始・見守り</h3>
+            <p>2人以上揃ったら「試合を開始する」を実行。カウントダウン（3・2・1）の後に役職が発表されます。1人で挙動確認するときは「ソロ動作確認テスト」を使えます（戦績・Discordはスキップ）。</p>
+          </article>
+        </div>
+
+        <div class="rule-grid">
+          <article class="panel">
+            <h3>試合中の緊急対応</h3>
+            <ul class="clean-list">
+              <li><strong>回線落ち・進行不能でやり直す：</strong><code>/jr:end</code>（廃村）。タイトル＆効果音で全員に通知され、勝率には加算されず数秒後にロビーへ戻ります。</li>
+              <li><strong>昼夜をすぐ進めたい：</strong><code>/jr:day</code> または <code>/jr:night</code>（<code>/jr:game</code> メニューからも実行可）。</li>
+              <li><strong>Discord 移動音が気になる：</strong><code>/jr:discord</code> →「VC移動方式を変更」で <strong>「移動なし（ミュートのみ・推奨）」</strong> を選んでください。観戦同士は <code>/jr:grave</code> で会話できます。</li>
+              <li><strong>建築に戻る：</strong>試合終了後（または廃村後）に <code>/jr:mode</code> →「建築モードへ切替」。</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>トラブルシューティング FAQ</h3>
+            <dl class="faq-list">
+              <dt>Q. 副管理者なのに <code>/jr:game</code> が「待機中」と出ます</dt>
+              <dd>主管理者（<code>TaNuKi0048</code>）がオンラインかつ「在席時許可」が OFF のためです。主管理者に設定 ON をお願いするか、不在時に使用してください。</dd>
+              <dt>Q. 廃村にした後にショップや看板が残っています</dt>
+              <dd>ロビーでもう一度 <code>/jr:end</code> を実行すると、残存オブジェクトを掃除して全員をロビーへリセットします。</dd>
+              <dt>Q. 建築中にモードを戻したらアイテムが消えませんか？</dt>
+              <dd>建築モード中の持ち物は自動保存されています。ゲームモード中は消えますが、再び建築モードへ戻すと復元されます。</dd>
+              <dt>Q. マップ投票で選ばれたのに試合が始まりません</dt>
+              <dd>仕様です。マップが決まっただけなので、準備ができたら <code>/jr:game</code> →「試合を開始する」を押してください。</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>人狼RPG（統合版）公式ガイド ＆ 副管理者マニュアル</p>
+      <p class="footer-note">※ このサイトの数値・確率は初期デフォルト値です。ゲーム内 <code>/jr:game</code> の設定変更が優先されます。</p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
