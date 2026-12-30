@@ -141,7 +141,7 @@ window.JINROU_ROLES = [
     slot: "人狼枠（デフォルト2人）",
     startDisplay: "人狼",
     divination: "人狼",
-    description: "仲間と協力して村人陣営の全滅を目指します。人狼の斧・スタングレネード・透明化のポーションを扱えます。",
+    description: "仲間と協力して村人陣営の全滅を目指します。人狼の斧を扱えます。",
     win: "村人陣営が全滅し、かつ吸血鬼が生存していない。",
     details: "[役職確認] の紙から人狼同士のチャットが使えます（人狼1人設定時は不可・お互いの特殊役職名は非公開）。騎士の加護は発動しません。"
   },
@@ -498,25 +498,25 @@ window.JINROU_ITEMS = [
   },
   {
     name: "透明化のポーション",
-    category: "wolf",
-    categoryLabel: "人狼・役職専用",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
     price: "4エメ",
     vanilla: "透明化のポーション",
-    who: "人狼系・自認人狼",
+    who: "全員",
     timing: "昼・夜",
     description: "飲み終えると設定秒数（デフォルト30秒）の間、透明化する。",
-    detail: "プロビデンス系の発光対象になった場合は透明中でも発光します。"
+    detail: "全役職が購入・使用可能。プロビデンス系の発光対象になった場合は透明中でも発光します。"
   },
   {
     name: "スタングレネード",
-    category: "wolf",
-    categoryLabel: "人狼・役職専用",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
     price: "2エメ",
     vanilla: "雪玉",
-    who: "人狼系・自認人狼",
+    who: "全員",
     timing: "昼・夜",
     description: "直進し、床・壁・プレイヤー・スケルトンに当たるか約8マスで炸裂。周囲約1マスの相手を盲目＆移動不可にする（デフォルト3秒）。",
-    detail: "投げた本人には当たらず、元々の雪玉ダメージ・ノックバックは無効。命中時は通知が届きます。"
+    detail: "全役職が購入・使用可能。投げた本人には当たらず、元々の雪玉ダメージ・ノックバックは無効。命中時は通知が届きます。"
   },
   {
     name: "金田の肉棒",
@@ -528,5 +528,83 @@ window.JINROU_ITEMS = [
     timing: "昼・夜",
     description: "殴った相手（ノーダメージ）を金田に変化させ、1回で破損する。",
     detail: "夜の騎士の加護が付いている相手は1回だけ金田化を防ぎます。金田になった相手は元役職の専用アイテムが回収されます。"
+  }
+];
+
+window.JINROU_PATCH_NOTES = [
+  {
+    version: "BP v0.6.34 / RP v0.4.24",
+    date: "2026-12-31",
+    status: "dev",
+    statusLabel: "開発鯖先行",
+    title: "人狼チャット・特殊役職非公開・バーサーカー＆ドロップ修正",
+    changes: [
+      { kind: "change", label: "調整", text: "人狼が1人設定のときは人狼チャットを利用できないよう変更。" },
+      { kind: "change", label: "調整", text: "人狼同士でもお互いの特殊役職名（呪詛師・マジシャン等）を確認できないよう非公開化。" },
+      { kind: "fix", label: "修正", text: "試合終了間際に外したトライデントが次回試合時に忠誠で手元へ戻る問題を修正。" },
+      { kind: "fix", label: "修正", text: "試合中に落としたアイテムを次回試合で拾えてしまう問題を修正（開始・終了・廃村時に徹底掃除）。" },
+      { kind: "change", label: "調整", text: "バーサーカーのトライデント保有上限を削除し、ショップでも購入可能に変更。" },
+      { kind: "fix", label: "修正", text: "アドミンメニュー／Discord設定内の一部アイコンが紫黒の縞々になっていた問題を修正。" },
+      { kind: "add", label: "サイト", text: "公式ガイドで透明化のポーション・スタングレネードが全役職使用可能であることを修正＆パッチノート欄を新設。" }
+    ]
+  },
+  {
+    version: "BP v0.6.33 / RP v0.4.24",
+    date: "2026-12-30",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "白人女性の勝敗音修正＆探偵コンパスの針追従",
+    changes: [
+      { kind: "fix", label: "修正", text: "白人女性の勝利音が鳴らない原因（Opus形式）を修正し、Bedrock互換のOgg Vorbisへ変換。" },
+      { kind: "add", label: "追加", text: "白人女性の専用敗北音を追加。生存勝利時は全員に勝利音、人狼陣営以外が勝利時は全員に敗北音を再生。" },
+      { kind: "add", label: "追加", text: "探偵のコンパスの針自体が最新死亡地点の方向を指すように対応（試合終了・建築戻し時はロビーへ復元）。" }
+    ]
+  },
+  {
+    version: "BP v0.6.32 / RP v0.4.23",
+    date: "2026-12-30",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "副管理者権限システム＆公式ガイドサイト公開",
+    changes: [
+      { kind: "add", label: "追加", text: "主管理者（TaNuKi0048）不在時に副管理者が /jr:mode・/jr:game・/jr:day・/jr:night・/jr:end・/jr:discord を操作できる仕組みを実装。" },
+      { kind: "add", label: "追加", text: "/jr:admin →「副管理者設定」からメンバー登録／解除と「管理者がいる時も副管理者を許可」ON/OFF切替が可能に。" },
+      { kind: "add", label: "追加", text: "本サイト（ルール・全25役職・全22アイテム・副管理者マニュアル）をGitHub Pagesで公開。" }
+    ]
+  },
+  {
+    version: "BP v0.6.31 / RP v0.4.23",
+    date: "2026-12-30",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "Discordダミー移動音の本物音源への差し替え",
+    changes: [
+      { kind: "change", label: "更新", text: "ダミー移動音（jinrou.discord_join / jinrou.discord_leave）を実際のDiscord入退室音へ差し替え。" }
+    ]
+  },
+  {
+    version: "BP v0.6.30 / RP v0.4.22",
+    date: "2026-12-30",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "生存判定対策・畑保護・弓自爆防止・墓場チャット・VC移動音対策",
+    changes: [
+      { kind: "fix", label: "修正", text: "携帯水晶・看板占いで死亡済みプレイヤーも一覧表示・占い可能にし、生存判定できてしまう問題を解消。" },
+      { kind: "fix", label: "修正", text: "ゲームモード中に畑や作物が踏み荒らされた際、即座に元の耕地＋作物へ復元＆ドロップ種を消去。" },
+      { kind: "fix", label: "修正", text: "自分が放った弓（落下含む）で死亡しないよう射撃者本人を完全除外。" },
+      { kind: "add", label: "追加", text: "観戦者同士で生存者に絶対見えないゲーム内墓場チャット（/jr:grave・観戦メニュー）を追加。" },
+      { kind: "add", label: "追加", text: "/jr:discord にVC移動方式切替（移動なしミュートのみ推奨／墓場VC＋ダミー音／従来方式）とテスト再生を追加。" }
+    ]
+  },
+  {
+    version: "BP v0.6.29 / RP v0.4.21",
+    date: "2026-12-29",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "オリジナル13役職を一挙実装",
+    changes: [
+      { kind: "add", label: "追加", text: "ミュージシャン・金田・マジシャン・パチンカス・バーサーカー・白人女性・騎士・共有者・探偵・虚言癖・バウンティハンター・自認人狼・バイセクシャルを実装。" },
+      { kind: "add", label: "追加", text: "第3陣営は1試合に最大1種のみ抽選される共通仕様を実装。" }
+    ]
   }
 ];
