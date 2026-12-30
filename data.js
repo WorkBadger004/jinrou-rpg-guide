@@ -1,0 +1,532 @@
+window.JINROU_ROLES = [
+  // === 村人陣営（12役職） ===
+  {
+    name: "村人",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "自動割当",
+    startDisplay: "村人",
+    divination: "村人",
+    description: "特殊能力はありませんが、議論とエメラルドで購入したアイテムで人狼・第三陣営を追い詰めます。",
+    win: "第三陣営が生存しておらず、本物の人狼系が全滅する。",
+    details: "余った人数枠が自動で村人になります。"
+  },
+  {
+    name: "狼憑き",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "村人（自覚なし）",
+    divination: "人狼",
+    description: "村人陣営ですが、占い結果では「人狼」と判定されてしまいます。本人にも終了まで「村人」と表示されます。",
+    win: "村人陣営の勝利。",
+    details: "占い結果が黒でも狼憑きの可能性があります。"
+  },
+  {
+    name: "双子",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠・2人1組（確率出現）",
+    startDisplay: "双子",
+    divination: "村人",
+    description: "2人1組で選出され、お互いが誰かを知っています。片方が死亡するともう1人も後を追って死亡します。",
+    win: "村人陣営の勝利。",
+    details: "後追い死亡は夜の騎士の加護を貫通します。視線を向けると画面下に相方ヒントが出ます。"
+  },
+  {
+    name: "屈強な村人",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "村人（発動前は自覚なし）",
+    divination: "村人",
+    description: "致命傷を受けると所持品をすべて失う代わりに30秒だけ生き延びます（再被弾または30秒経過で死亡）。",
+    win: "村人陣営の勝利。",
+    details: "騎士の加護が付いている場合は加護が優先消費されます。発動後に正体が判明します。"
+  },
+  {
+    name: "パン屋",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "パン屋",
+    divination: "村人",
+    description: "2日目以降の朝、生存していれば生存者全員に自動でパンを1個配ります。",
+    win: "村人陣営の勝利。",
+    details: "エメラルド消費は不要。配給メッセージが出ればパン屋が生きています。"
+  },
+  {
+    name: "投資家",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "投資家",
+    divination: "村人",
+    description: "夜になると自動で配当金のエメラルドを獲得できます（デフォルト2個、設定で1〜5個）。",
+    win: "村人陣営の勝利。",
+    details: "安定した経済力で占い師の心や十字架などを確保しやすい役職です。"
+  },
+  {
+    name: "見習い預言者",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "見習い預言者",
+    divination: "村人",
+    description: "試合開始時から占い可能回数が追加されています（デフォルト1回、設定で1〜5回）。",
+    win: "村人陣営の勝利。",
+    details: "夜に円形看板（または携帯水晶）から占えます。占いは1日1回まで。"
+  },
+  {
+    name: "ミュージシャン",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "村人（自覚なし）",
+    divination: "村人",
+    description: "死亡した瞬間、死亡地点から2倍速の「溶岩チキン」（レコード音源）が1回だけ再生されます。",
+    win: "村人陣営の勝利。",
+    details: "試合終了時以外で音楽は中断されず、リピートもされません。"
+  },
+  {
+    name: "騎士",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "騎士",
+    divination: "村人",
+    description: "毎晩、他者ガード用の「騎士の加護（金の馬の鎧）」を1個自動でもらえます。",
+    win: "村人陣営の勝利。",
+    details: "使わず貯蓄することも可能。夜に円形看板を右クリックして自分以外を守れます。"
+  },
+  {
+    name: "探偵",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "探偵",
+    divination: "村人",
+    description: "誰かが死亡したときに「探偵コンパス」を入手し、最新の死亡地点の方角を確認できます。",
+    win: "村人陣営の勝利。",
+    details: "次の死亡者が出るとコンパスの方角が最新死体の位置へ上書きされます。"
+  },
+  {
+    name: "虚言癖",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "村人（自覚なし）",
+    divination: "ランダム（村人 / 人狼 / 存在する第三陣営）",
+    description: "占われるたびにランダムな役職判定が表示されます。終了まで本人にも「村人」と表示されます。",
+    win: "村人陣営の勝利。",
+    details: "狼少年で偽装された夜は「人狼」判定が優先されます。"
+  },
+  {
+    name: "自認人狼",
+    faction: "villager",
+    factionLabel: "村人陣営",
+    slot: "村人枠（確率出現）",
+    startDisplay: "人狼（偽装表示）",
+    divination: "人狼",
+    description: "本人には「人狼」と表示され、人狼の斧・人狼チャット・仲間認識が使えますが、所属と勝利条件は村人陣営です。",
+    win: "村人陣営の勝利（村人・第三陣営と勘違いして襲撃しないよう注意）。",
+    details: "人狼側からは味方に見えてしまいますが、村人勝利のカウントでは「人狼」に含まれません。"
+  },
+
+  // === 人狼陣営（10役職） ===
+  {
+    name: "人狼",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（デフォルト2人）",
+    startDisplay: "人狼",
+    divination: "人狼",
+    description: "仲間と協力して村人陣営の全滅を目指します。人狼の斧・スタングレネード・透明化のポーションを扱えます。",
+    win: "村人陣営が全滅し、かつ吸血鬼が生存していない。",
+    details: "[役職確認] の紙から人狼同士のチャットが使えます。騎士の加護は発動しません。"
+  },
+  {
+    name: "呪詛師",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（確率置換）",
+    startDisplay: "呪詛師",
+    divination: "人狼",
+    description: "人狼の能力に加え、[役職確認]メニューから1日1回、対象を呪えます。呪われた相手はその夜、占いと騎士の加護が不発になります。",
+    win: "人狼陣営の勝利。",
+    details: "呪われたことは本人に通知されず、使用した瞬間に不発（アイテム/回数消費）になります。翌朝解呪。"
+  },
+  {
+    name: "マジシャン",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（確率置換）",
+    startDisplay: "マジシャン",
+    divination: "人狼",
+    description: "人狼の能力に加え、プレイヤーを殺害（聖なる十字架以外）した後3秒間透明になります。",
+    win: "人狼陣営の勝利。",
+    details: "能力透明化中はキルに使用したスロットへ「透明解除」の羽が配られ、右クリックでいつでも解除可能。"
+  },
+  {
+    name: "パチンカス",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（確率置換）",
+    startDisplay: "パチンカス",
+    divination: "人狼",
+    description: "人狼の能力に加え、人狼の斧でプレイヤーを殺害したとき一定確率（デフォルト30%、設定可）で斧が壊れず残ります。",
+    win: "人狼陣営の勝利。",
+    details: "スケルトンを殴った場合は通常通り壊れます。"
+  },
+  {
+    name: "白人女性",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（確率置換）",
+    startDisplay: "白人女性",
+    divination: "人狼",
+    description: "人狼の能力に加え、生存したまま人狼陣営が勝利すると、通常の勝敗音の代わりに専用サウンドが全員に流れます。",
+    win: "人狼陣営の勝利（専用音を鳴らすには生存が必要）。",
+    details: "死亡していても陣営勝利自体は成立します。"
+  },
+  {
+    name: "バウンティハンター",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "人狼枠（確率置換）",
+    startDisplay: "バウンティハンター",
+    divination: "人狼",
+    description: "毎晩、人狼本体以外から1人がターゲットに選ばれます。夜にターゲットを倒すと+5エメ、他人を倒すと-3エメ（不足分は借金）。",
+    win: "人狼陣営の勝利。",
+    details: "昼はボーナス・ペナルティなし。ターゲットへの警告通知ON/OFFは設定変更可。借金は以後の獲得エメから自動返済。"
+  },
+  {
+    name: "共犯者",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "共犯者枠（デフォルト1人）",
+    startDisplay: "共犯者",
+    divination: "村人",
+    description: "人狼陣営の味方です。最初は人狼が誰か分かりませんが、「共犯者の目」を購入するとランダムな人狼を1人知れます。",
+    win: "人狼陣営の勝利。",
+    details: "人狼チャットは不可。村人勝利のカウントでは「人狼」に含まれません。"
+  },
+  {
+    name: "狼少年",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "共犯者枠（確率置換）",
+    startDisplay: "狼少年",
+    divination: "村人",
+    description: "共犯者の能力に加え、[役職確認]メニューから1日1回プレイヤーを選び、その夜だけ占い結果を強制的に「人狼」にします。",
+    win: "人狼陣営の勝利。",
+    details: "吸血鬼や虚言癖に対しても「人狼」結果を強制上書きできます。翌朝リセット。"
+  },
+  {
+    name: "バーサーカー",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "共犯者枠（確率置換）",
+    startDisplay: "バーサーカー",
+    divination: "村人",
+    description: "共犯者の能力に加え、プレイヤーを倒すと5秒間俊敏IIになり「怨念の槍（トライデント）」を1本獲得します。",
+    win: "人狼陣営の勝利。",
+    details: "怨念の槍の最大保有数は1本。ショップでトライデントを購入することはできません。"
+  },
+  {
+    name: "共有者",
+    faction: "wolf",
+    factionLabel: "人狼陣営",
+    slot: "共犯者枠（確率置換）",
+    startDisplay: "共有者",
+    divination: "村人",
+    description: "共犯者系ですが、ゲーム開始時から誰が人狼かを一方的に知っています。",
+    win: "人狼陣営の勝利。",
+    details: "人狼側からは認識されず、人狼チャット不可・「共犯者の目」も購入不可。"
+  },
+
+  // === 第三陣営（3役職・1試合最大1種） ===
+  {
+    name: "吸血鬼",
+    faction: "third",
+    factionLabel: "第三陣営",
+    slot: "第三陣営枠（確率出現）",
+    startDisplay: "吸血鬼",
+    divination: "吸血鬼",
+    description: "夜は「人狼の斧」と「弓（矢）」に対して無敵です（聖なる十字架・落下・スケルトン等は有効）。",
+    win: "村人全滅または人狼全滅の時点で生存していれば単独勝利。",
+    details: "第三陣営は1試合に最大1種のみ抽選されます（金田・バイセクシャルとは同時出現なし）。"
+  },
+  {
+    name: "金田",
+    faction: "third",
+    factionLabel: "第三陣営",
+    slot: "第三陣営枠（確率出現）",
+    startDisplay: "金田",
+    divination: "金田",
+    description: "増え鬼型の第三陣営。[役職確認]の紙から10エメで「金田の肉棒」（メイス）を購入し、殴った相手を金田に変化させます。",
+    win: "生存者全員が「金田」になれば勝利。",
+    details: "殴ってもダメージなし・1回で破損。夜の騎士の加護で1回だけ金田化を防げます。"
+  },
+  {
+    name: "バイセクシャル",
+    faction: "third",
+    factionLabel: "第三陣営",
+    slot: "第三陣営枠（確率出現）",
+    startDisplay: "バイセクシャル",
+    divination: "村人",
+    description: "[役職確認]の紙からエメラルド20個を使用して、村人陣営か人狼陣営（共犯者扱い）につくかを選べます。",
+    win: "選んだ陣営が勝利すれば勝利（未選択のまま終了した場合は敗北）。",
+    details: "選択後は取り消し不可。決着まで第三陣営として扱われます。"
+  }
+];
+
+window.JINROU_ITEMS = [
+  // === 装備ショップ ===
+  {
+    name: "弓",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "2エメ",
+    vanilla: "弓",
+    who: "全員",
+    timing: "昼・夜",
+    description: "プレイヤー・スケルトンを一撃で倒す弓。1発撃つと壊れる。",
+    detail: "自分の放った矢（真上撃ちの落下含む）では死亡・加護消費しません。夜の吸血鬼には無効。"
+  },
+  {
+    name: "矢",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "2エメ / 1本",
+    vanilla: "矢",
+    who: "全員",
+    timing: "昼・夜",
+    description: "弓用の矢1本。地面や壁に刺さった矢は回収不可。",
+    detail: "弓と組み合わせて使用します。"
+  },
+  {
+    name: "ステーキ",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "1エメ / 5個",
+    vanilla: "焼き牛肉",
+    who: "全員",
+    timing: "昼・夜",
+    description: "体力回復用の食料5個セット。",
+    detail: "ゲーム開始時にも全員に5個配布されます。"
+  },
+  {
+    name: "スケ狩り剣",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "4エメ",
+    vanilla: "木の剣",
+    who: "全員",
+    timing: "昼・夜",
+    description: "スケルトン／ウィザースケルトンを一撃で倒せる剣（20回で破損）。",
+    detail: "武器外PvP無効設定時はプレイヤーへの攻撃ダメージはありません。"
+  },
+  {
+    name: "俊敏のポーション",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "1エメ",
+    vanilla: "俊敏のポーション",
+    who: "全員",
+    timing: "昼・夜",
+    description: "飲み終えると設定秒数（デフォルト30秒）移動速度が上昇。",
+    detail: "飲むモーションが終わったタイミングで効果が付与されます。"
+  },
+  {
+    name: "怨念の槍",
+    category: "equipment",
+    categoryLabel: "装備ショップ",
+    price: "3エメ",
+    vanilla: "トライデント（忠誠）",
+    who: "全員（バーサーカーは購入不可）",
+    timing: "昼・夜",
+    description: "2回当てると即死（1回目は音＋黒煙の怨念付与・永続）。近接・遠距離両対応。",
+    detail: "攻撃成功で破損（遠距離成功時は地面に回収不可の飾りとして残る）。外れた遠距離投擲は忠誠で戻ります。スケルトンに当てた場合も壊れます。"
+  },
+
+  // === 補助ショップ ===
+  {
+    name: "占い師の心",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "5エメ（設定可）",
+    vanilla: "海洋の心",
+    who: "全員",
+    timing: "入手時即加算",
+    description: "持った瞬間に消滅し、占い可能回数が +1 される。",
+    detail: "実際の占いは夜にマップ中央の円形看板（または携帯水晶）で使用。1日1回まで。死亡者も占えるため生存判別不可。"
+  },
+  {
+    name: "携帯水晶",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "3エメ",
+    vanilla: "ダイヤモンド",
+    who: "全員",
+    timing: "夜のみ",
+    description: "1回使い切り。看板まで行かずに手元で占い画面を開ける。",
+    detail: "占い回数を1消費・1日1回制限。一覧には死亡者も含め全参加者が表示され、そのまま占えます（生存判定防止）。"
+  },
+  {
+    name: "霊媒師の遺灰",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "4エメ",
+    vanilla: "火薬",
+    who: "全員（設定で蝋燭と排他）",
+    timing: "昼・夜",
+    description: "使うと現時点で死亡しているプレイヤーを全員確認できる。",
+    detail: "設定画面で「遺灰」を選んだときにショップに並びます。"
+  },
+  {
+    name: "霊媒師の蝋燭",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "4エメ",
+    vanilla: "ろうそく",
+    who: "全員（設定で遺灰と排他）",
+    timing: "昼・夜",
+    description: "選んだ1人の生死を確認でき、死亡していた場合は陣営（＋役職）も判明する。",
+    detail: "デフォルト設定でショップに並びます。"
+  },
+  {
+    name: "騎士の加護（自己）",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "4エメ",
+    vanilla: "防具立て",
+    who: "人狼・自認人狼・金田は発動不可",
+    timing: "夜のみ",
+    description: "自分をその夜1度だけ致死攻撃・金田化から守る。",
+    detail: "設定で他者ガードと切替。1度発動すると次の夜まで再使用不可。呪われていると不発＆消費。"
+  },
+  {
+    name: "騎士の加護（他者）",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "4エメ",
+    vanilla: "金の馬の鎧",
+    who: "誰でも購入・付与可（人狼系には発動せず）",
+    timing: "夜のみ（円形看板）",
+    description: "円形看板を右クリックして自分以外の相手をその夜1度だけ守る。",
+    detail: "デフォルト設定。人狼系にも加護を「かけること自体は可」だが効果は発動しない。使用時に金床音（本人のみ）。"
+  },
+  {
+    name: "聖なる十字架",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "2エメ",
+    vanilla: "ネザースター",
+    who: "全員",
+    timing: "昼・夜",
+    description: "吸血鬼を殴ると夜無敵を貫通して即死させる。非吸血鬼はノーダメージ＋ノックバックのみ。",
+    detail: "どちらの場合も1回で破損。専用音は半径10マス以内の全員に聞こえます。"
+  },
+  {
+    name: "プロビデンス・アイ",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "3エメ",
+    vanilla: "エンダーアイ",
+    who: "全員（設定で眼光と排他）",
+    timing: "昼・夜",
+    description: "選んだ生存者1人を全員に見える形で発光させる（デフォルト15秒）。",
+    detail: "試合全体で1日合計2回まで（設定可）。本人視点には白い枠が邪魔にならないよう非表示。最大距離設定あり。"
+  },
+  {
+    name: "プロビデンスの眼光",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "4エメ",
+    vanilla: "ヒマワリ",
+    who: "全員（設定でアイと排他）",
+    timing: "昼・夜",
+    description: "使用者以外の全生存者を全員に見える形で発光させる（デフォルト15秒）。",
+    detail: "試合全体で1日合計2回まで（設定可）。透明化中の相手も発光します。"
+  },
+  {
+    name: "天啓の呪符",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "2エメ",
+    vanilla: "名札",
+    who: "全員",
+    timing: "昼・夜（その夜有効）",
+    description: "使用した夜に占われるたび、「天啓：あなたは占われた」と画面＆チャットに通知が届く。",
+    detail: "翌朝まで有効。呪いによる占い不発時は届きません。"
+  },
+  {
+    name: "魂のランタン",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "5エメ",
+    vanilla: "魂のランタン（カスタム）",
+    who: "村人陣営かつ生存残り1人以下（設定可）",
+    timing: "昼・夜（10秒長押し）",
+    description: "10秒間長押しすると、死亡した村人陣営からランダム1人を自分の位置に「村人」として復活させる。",
+    detail: "全員に通知が入り、リザルトは元の役職＋（復活）表記。VCも昼なら解除・夜ならメインVCミュートで復帰。"
+  },
+  {
+    name: "共犯者の目",
+    category: "ability",
+    categoryLabel: "補助ショップ",
+    price: "5エメ",
+    vanilla: "エンドクリスタル",
+    who: "共犯者・狼少年・バーサーカーのみ",
+    timing: "昼・夜",
+    description: "ランダムな人狼を1人だけ知ることができる（未判明の人狼を優先）。",
+    detail: "共有者は購入不可。使用音は本人のみ再生されます。"
+  },
+
+  // === 人狼・役職専用 ===
+  {
+    name: "人狼の斧",
+    category: "wolf",
+    categoryLabel: "人狼・役職専用",
+    price: "3エメ",
+    vanilla: "石の斧（封印時は木の斧）",
+    who: "人狼系・自認人狼のみ",
+    timing: "昼（回数制限）/ 夜（無制限）",
+    description: "殴った相手を一撃で倒し1発で壊れる（スケルトンを殴った場合も壊れる）。",
+    detail: "昼はデフォルト2回まで。上限に達すると木の斧に変化し夜まで封印されます。ヒット音（random.totem）は半径20m（設定可）に響きます。"
+  },
+  {
+    name: "透明化のポーション",
+    category: "wolf",
+    categoryLabel: "人狼・役職専用",
+    price: "4エメ",
+    vanilla: "透明化のポーション",
+    who: "人狼系・自認人狼",
+    timing: "昼・夜",
+    description: "飲み終えると設定秒数（デフォルト30秒）の間、透明化する。",
+    detail: "プロビデンス系の発光対象になった場合は透明中でも発光します。"
+  },
+  {
+    name: "スタングレネード",
+    category: "wolf",
+    categoryLabel: "人狼・役職専用",
+    price: "2エメ",
+    vanilla: "雪玉",
+    who: "人狼系・自認人狼",
+    timing: "昼・夜",
+    description: "直進し、床・壁・プレイヤー・スケルトンに当たるか約8マスで炸裂。周囲約1マスの相手を盲目＆移動不可にする（デフォルト3秒）。",
+    detail: "投げた本人には当たらず、元々の雪玉ダメージ・ノックバックは無効。命中時は通知が届きます。"
+  },
+  {
+    name: "金田の肉棒",
+    category: "wolf",
+    categoryLabel: "人狼・役職専用",
+    price: "10エメ（役職確認の紙経由）",
+    vanilla: "メイス",
+    who: "金田のみ（ショップ非掲載）",
+    timing: "昼・夜",
+    description: "殴った相手（ノーダメージ）を金田に変化させ、1回で破損する。",
+    detail: "夜の騎士の加護が付いている相手は1回だけ金田化を防ぎます。金田になった相手は元役職の専用アイテムが回収されます。"
+  }
+];
