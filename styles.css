@@ -766,6 +766,113 @@ td.ng {
   color: var(--muted);
 }
 
+/* Patch notes */
+.patch-list {
+  display: grid;
+  gap: 16px;
+}
+
+.patch-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+
+.patch-card.is-latest {
+  border-color: rgba(245, 185, 66, 0.5);
+}
+
+.patch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.patch-ver {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.patch-date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.patch-status {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.patch-status.live {
+  background: var(--villager-bg);
+  color: var(--villager);
+  border: 1px solid rgba(56, 201, 118, 0.35);
+}
+
+.patch-status.dev {
+  background: var(--sub-bg);
+  color: var(--sub);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.patch-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.patch-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.patch-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.patch-tag {
+  flex: 0 0 auto;
+  min-width: 48px;
+  text-align: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.patch-tag.add {
+  background: var(--villager-bg);
+  color: var(--villager);
+}
+
+.patch-tag.fix {
+  background: var(--wolf-bg);
+  color: #fca5a5;
+}
+
+.patch-tag.change {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
