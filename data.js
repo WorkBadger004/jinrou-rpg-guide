@@ -533,6 +533,18 @@ window.JINROU_ITEMS = [
 
 window.JINROU_PATCH_NOTES = [
   {
+    version: "BP v0.6.35 / RP v0.4.25",
+    date: "2026-12-31",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "新マップ「洞窟（大）」「最前線（大）」＆公式サムネイル追加",
+    changes: [
+      { kind: "add", label: "追加", text: "バトルミニゲーム（LCE）より「洞窟（大 / 131×46×116）」と「最前線（大 / 137×55×151）」を配布マップカタログへ追加（/jr:importmap から配置可能）。" },
+      { kind: "add", label: "追加", text: "両マップの公式キーアートをマップ投票サムネイル（384×216）として組み込み。" },
+      { kind: "change", label: "調整", text: "チェスト・設置TNT・ディスペンサー中身・不要エンティティを完全クリーンアップし、底面石床＋外周/天井バリアを付与。" }
+    ]
+  },
+  {
     version: "BP v0.6.34 / RP v0.4.24",
     date: "2026-12-31",
     status: "live",
