@@ -533,6 +533,17 @@ window.JINROU_ITEMS = [
 
 window.JINROU_PATCH_NOTES = [
   {
+    version: "BP v0.6.36 / RP v0.4.25",
+    date: "2026-12-31",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "建築モードのコピペ機能に左右反転ペーストを追加",
+    changes: [
+      { kind: "add", label: "追加", text: "簡易WorldEditのペーストに「左右反転して貼り付け（プレイヤーの現在の向きに応じてX軸・東西／Z軸・南北を自動判定）」を追加。" },
+      { kind: "add", label: "追加", text: "「詳細設定（回転 × 反転を自由に組み合わせ）」を追加。0/90/180/270度回転と反転なし・左右反転・X軸・Z軸・X+Z反転を自在に指定可能（Undo対応）。" }
+    ]
+  },
+  {
     version: "BP v0.6.35 / RP v0.4.25",
     date: "2026-12-31",
     status: "live",
