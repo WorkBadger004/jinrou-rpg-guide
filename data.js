@@ -535,8 +535,8 @@ window.JINROU_PATCH_NOTES = [
   {
     version: "BP v0.6.34 / RP v0.4.24",
     date: "2026-12-31",
-    status: "dev",
-    statusLabel: "開発鯖先行",
+    status: "live",
+    statusLabel: "公開済み",
     title: "人狼チャット・特殊役職非公開・バーサーカー＆ドロップ修正",
     changes: [
       { kind: "change", label: "調整", text: "人狼が1人設定のときは人狼チャットを利用できないよう変更。" },
