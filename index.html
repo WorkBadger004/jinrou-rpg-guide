@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>人狼RPG（統合版）公式ガイド ＆ 副管理者マニュアル</title>
-  <meta name="description" content="マインクラフト統合版 自作ミニゲーム「人狼RPG」のルール・全25役職・全アイテム・操作方法・副管理者マニュアルを網羅したガイドサイト。">
+  <meta name="description" content="マインクラフト統合版 自作ミニゲーム「人狼RPG」のルール・全30役職・全24アイテム・操作方法・副管理者マニュアルを網羅したガイドサイト。">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
       <button type="button" class="nav-toggle" id="navToggle" aria-label="メニューを開く">メニュー</button>
       <nav class="main-nav" id="mainNav">
         <a href="#rules">基本ルール</a>
-        <a href="#roles">全25役職</a>
+        <a href="#roles">全30役職</a>
         <a href="#items">全アイテム</a>
         <a href="#controls">操作・コマンド</a>
         <a href="#changelog">パッチノート</a>
@@ -35,16 +35,16 @@
         <p class="eyebrow">MINECRAFT BEDROCK EDITION — JINROU-RPG</p>
         <h1>人狼RPG<br>完全ガイド ＆ 副管理者マニュアル</h1>
         <p class="hero-lead">
-          基本ルールから<strong>全25役職</strong>・<strong>全アイテムの細かい仕様</strong>・観戦＆墓場チャット・
+          基本ルールから<strong>全30役職</strong>・<strong>全24アイテムの細かい仕様</strong>・レアモブ＆特殊ナイト・観戦＆墓場チャット・
           管理者不在時の<strong>副管理者向け運営手順</strong>まで、このページ1つで確認できます。
         </p>
         <div class="hero-stats">
           <div class="stat-card">
-            <span class="stat-num">25</span>
+            <span class="stat-num">30</span>
             <span class="stat-label">実装役職（3陣営）</span>
           </div>
           <div class="stat-card">
-            <span class="stat-num">22</span>
+            <span class="stat-num">24</span>
             <span class="stat-label">ショップ・専用アイテム</span>
           </div>
           <div class="stat-card">
@@ -127,7 +127,8 @@
                 <p>
                   <strong>吸血鬼：</strong>村人全滅または人狼全滅の時点で生存していれば単独勝利。<br>
                   <strong>金田：</strong>生存者全員が「金田」になれば勝利。<br>
-                  <strong>バイセクシャル：</strong>20エメラルドで選んだ陣営（村人 / 人狼）の勝利条件に従う（未選択終了は敗北）。
+                  <strong>バイセクシャル：</strong>20エメラルドで選んだ陣営（村人 / 人狼）の勝利条件に従う（未選択終了は敗北）。<br>
+                  <strong>てるてる坊主：</strong>他プレイヤーに殺された瞬間に即試合終了＆単独勝利（落下・スケルトン・環境死は対象外）。
                 </p>
               </div>
             </div>
@@ -140,6 +141,9 @@
               <li><strong>段階補充：</strong>倒すと近くの湧きスポットから順次補充（低スペック端末への負荷を軽減）</li>
               <li><strong>倒し方：</strong>素手 2発（設定可）／ 弓・スケ狩り剣・人狼の斧・怨念の槍は 1撃</li>
               <li><strong>報酬：</strong>討伐時に <strong>70%</strong>（設定可）の確率でエメラルド×1が直接インベントリへ入る</li>
+              <li><strong>黄金スケルトン（レア）：</strong>夜の中盤に1〜2体出現。壁越し発光＆全員通知、素手<strong>6発</strong>（設定可）で討伐すると<strong>エメラルド×5</strong>獲得</li>
+              <li><strong>ウィザースケルトン（レア）：</strong>通常湧き時に5%（設定可）で置換出現。倒すと通常ショップアイテム（制限品除外）をランダムで1個獲得</li>
+              <li><strong>ランダム特殊ナイト（2日目以降の夜）：</strong>ブラッドムーン（スケのエメ100%）／闇市セール（全品1エメ引き・最低1）／濃霧の夜（全員視界悪化）</li>
               <li><strong>戦利品：</strong>弓・矢・骨・経験値などは一切ドロップしない（防具なし・素手追尾）</li>
             </ul>
           </article>
@@ -170,6 +174,9 @@
               <div class="chip"><strong>装飾ブロック保護</strong><span>絵画・額縁・ケーキ・ディスペンサー等の操作/破壊禁止</span></div>
               <div class="chip"><strong>ドア・エレベーター許可</strong><span>ドア・ボタン・レバー・フェンスゲート操作可／木製トラップドアは5秒後に自動復元</span></div>
               <div class="chip"><strong>ショップ発光＆方向案内</strong><span>近くのショップ位置を案内＆複数人が同時利用しても競合なし</span></div>
+              <div class="chip"><strong>ルール＆役職プリセット</strong><span>少人数・標準・全盛りカオス＋カスタム3枠を1クリック切替</span></div>
+              <div class="chip"><strong>詳細スタッツ＆自動称号</strong><span>勝率・弓キル・斧キル・累計エメ・生存率ランキング＆称号を実装</span></div>
+              <div class="chip"><strong>Discord 試合ダイジェスト</strong><span>試合終了時にYONE-BOTが結果Embedと時系列ハイライトを自動投稿</span></div>
             </div>
           </article>
         </div>
@@ -179,16 +186,16 @@
     <section id="roles" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>全25役職 完全図鑑</h2>
+          <h2>全30役職 完全図鑑</h2>
           <p>陣営フィルターやキーワード検索で、開始時の見た目・占い判定・細かい例外まで確認できます。</p>
         </div>
 
         <div class="toolbar">
           <div class="filter-group" id="roleFilters">
-            <button type="button" class="filter-btn active" data-faction="all">すべて (<span id="countAllRoles">25</span>)</button>
-            <button type="button" class="filter-btn f-villager" data-faction="villager">村人陣営 (12)</button>
-            <button type="button" class="filter-btn f-wolf" data-faction="wolf">人狼陣営 (10)</button>
-            <button type="button" class="filter-btn f-third" data-faction="third">第三陣営 (3)</button>
+            <button type="button" class="filter-btn active" data-faction="all">すべて (<span id="countAllRoles">30</span>)</button>
+            <button type="button" class="filter-btn f-villager" data-faction="villager">村人陣営 (15)</button>
+            <button type="button" class="filter-btn f-wolf" data-faction="wolf">人狼陣営 (11)</button>
+            <button type="button" class="filter-btn f-third" data-faction="third">第三陣営 (4)</button>
           </div>
           <input type="search" id="roleSearch" class="search-input" placeholder="役職名・能力・キーワードで検索…">
         </div>
@@ -207,7 +214,7 @@
 
         <div class="toolbar">
           <div class="filter-group" id="itemFilters">
-            <button type="button" class="filter-btn active" data-category="all">すべて (<span id="countAllItems">22</span>)</button>
+            <button type="button" class="filter-btn active" data-category="all">すべて (<span id="countAllItems">24</span>)</button>
             <button type="button" class="filter-btn" data-category="equipment">装備ショップ</button>
             <button type="button" class="filter-btn" data-category="ability">補助ショップ</button>
             <button type="button" class="filter-btn" data-category="wolf">人狼・役職専用</button>
