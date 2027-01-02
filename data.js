@@ -610,6 +610,18 @@ window.JINROU_ITEMS = [
 
 window.JINROU_PATCH_NOTES = [
   {
+    version: "BP v0.7.4 / RP v0.5.3",
+    date: "2027-01-03",
+    status: "live",
+    statusLabel: "公開済み",
+    title: "不在中のモード切替復帰の完全同期修正＆MCXboxBroadcast安定化",
+    changes: [
+      { kind: "fix", label: "修正", text: "抜けている間に建築/ゲームモードが切り替わったプレイヤーが再参加した際、ゲームモード・飛行権限（mayfly）・持ち物・スポーン位置を即座に最新モードへ同期するよう修正。" },
+      { kind: "fix", label: "修正", text: "建築モード中に抜けてゲームモードへ切り替わった後で参加しても、建築アイテムを自動退避してからクリア・ロビー移動するよう保護強化。" },
+      { kind: "fix", label: "安定", text: "試合外でモードとゲームモードが食い違っていた場合、2秒周期で自動補正する安全ガードを追加。" }
+    ]
+  },
+  {
     version: "BP v0.7.3 / RP v0.5.3",
     date: "2027-01-02",
     status: "live",
